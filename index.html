@@ -64,20 +64,21 @@
 
     function drawChart() {
       var data = new google.visualization.DataTable();
-      data.addColumn('string', 'Technology');
-      data.addColumn('number', 'Output (placeholder)');
+      data.addColumn('string', 'Tile');
+      data.addColumn('number', 'Energy per step (J)');
 
     
       data.addRows([
-        ['Piezoelectric', 1],
-        ['Electromagnetic', 2],
-        ['Triboelectric', 3]
+        ['Piezo test tile A', 0.00349],
+        ['Piezo test tile B', 0.0246],
+        ['Electromagnetic test tile', 0.0852],
+        ['Pavegen (claimed)', 3]
       ]);
 
       var options = {
-        title: 'Figure 1: Footstep energy harvesting output (placeholder data)',
-        hAxis: { title: 'Technology' },
-        vAxis: { title: 'Output (placeholder units)' },
+        title: 'Figure 1: Energy per step (log scale)',
+        hAxis: { title: 'Tile' },
+        vAxis: { title: 'Joules', logScale: true },
         colors: ['#6a3fa0'],
         legend: 'none'
       };
@@ -142,19 +143,27 @@ Have you seen posts claiming the people in Tokyo’s Shibuya Station, are turnin
 <h3 id="how-it-works">How does a piezoelectric floor work?</h3>
 <p class="ex1">
 <pre id="Works_InText">
-text here
+A piezoelectric floor tile has a plate on top that sits on springs. When you step on the tile, the plate gets pushed down, which squeezes the material under it and creates a small electrical charge <a href="#ref-visconti">(Visconti et al., 2022)</a>. This charge keeps changing direction, which is known as alternating current . A component called a rectifier changes the AC into direct current, which only flows in one direction. The energy produced can then be used straight away or stored in a battery <a href="#ref-owindi">(Owindi and Hemali, 2025)</a>.
+
+Electricity is produced by some materials when they are squeezed. Quartz, some ceramics and some plastics are some of the materials that cause the 'piezoelectric effect' <a href="#ref-visconti">(Visconti et al., 2022)</a>. A hard ceramic named PZT is the most common material, as it can convert up to 80 percent of the energy, with its drawbacks being that it is expensive and fragile <a href="#ref-owindi">(Elhalwagy et al., 2017, cited in Owindi and Hemali, 2025)</a>. On the other hand, another material called PVDF is not fragile and is also cheap due to it being made of plastic, but it makes less electricity on its own <a href="#ref-owindi">(Owindi and Hemali, 2025)</a>. 
+
+So how much energy does one step actually make?
 </pre>
 </p>
 
 <h3 id="how-much-power">How much power can one step make?</h3>
 <p class="ex1">
 <pre id="Power_InText">
-text here
+The amount of energy produced from one step is small and it varies a lot between different tiles. The energy is measured in Joules (J) and a millijoule (mJ) is 1/1000 of a joule. A test done on two piezoelectric tiles show they made only 3.49 mJ and 24.6 mJ per step respectively <a href="#ref-visconti">(Visconti et al., 2022)</a>. Studies has not only shown heavier people make more voltage as 50kg people produce about 7 Volts while 75kg people produce 13V but also has shown that people walking faster steps produce more power. <a href="#ref-owindi">(Ahmed et al., 2024, cited in Owindi and Hemali, 2025)</a>. 
+
+In contrast, companies claim differently. Pavegen says that each step makes about 3 Joules  <a href="#ref-pavegen">(Pavegen, no date)</a>. A new report in 2026 states that each step generates about 2-5 Joules which is enough to light LED lights but not a building <a href="#ref-wam">(WAM, 2026)</a>. One step using a Pavegen tile can light a LED for about 20 seconds, but it uses electromagnetic generators instead of piezoelectric <a href="#ref-visconti">(Visconti et al., 2022)</a>. Table 1 compares the main technologies used, while Figure 1 shows the large gap between test tiles and commercial claims.
+
+A typical LED bulb uses about 36,000 Joules per hour to light a room, so even at 3 Joules per step it would take about 12,000 while the 3.49 mJ test tile which would need about 10 million steps (my estimate). Therefore footstep tiles are better suited for powering small devices such as sensors.
 </pre>
 </p>
 
-Table 1: Comparison of footstep energy harvesting technologies
-<table>
+<p><b>Table 1: Example outputs of footstep energy harvesting technologies (data from <a href="#ref-visconti">Visconti et al., 2022</a>)</b></p>
+<table style="width:100%;">
   <tr>
     <th>Technology</th>
     <th>Typical output</th>
@@ -162,18 +171,18 @@ Table 1: Comparison of footstep energy harvesting technologies
   </tr>
   <tr>
     <td>Piezoelectric</td>
-    <td>To be completed</td>
-    <td>To be completed</td>
+    <td>3.49 mJ and 24.6 mJ per step (two test tiles)</td>
+    <td>Works best at fast pressing; fragile ceramics</td>
   </tr>
   <tr>
     <td>Electromagnetic</td>
-    <td>To be completed</td>
-    <td>To be completed</td>
+    <td>85.2 mJ per step (test tile)</td>
+    <td>Moving parts that can wear out</td>
   </tr>
   <tr>
     <td>Triboelectric</td>
-    <td>To be completed</td>
-    <td>To be completed</td>
+    <td>238 V but only 2.4 microamps</td>
+    <td>Very small current; damp air lowers output</td>
   </tr>
 </table>
 
@@ -189,26 +198,37 @@ Formatting some equations using MathML
   </mrow>
 </math>
 
-<div id="chart_div" style="width: 600px; height: 400px;"></div>
+<div id="chart_div" style="width: 100%; height: 400px;"></div>
+<p><b>Figure 1:</b> Energy per step for test tiles (<a href="#ref-visconti">Visconti et al., 2022</a>) and Pavegen's claimed figure (<a href="#ref-pavegen">Pavegen, no date</a>).</p>
 
 <h3 id="limits">What holds it back?</h3>
 <p class="ex1">
 <pre id="Limits_InText">
-Write this section here.
+Even though the tiles work, there are multiple problems that limits it and keeps their output low. Piezoelectric materials work the best when they are pressed above 200 times per second whereas people walk slowly and their feet presses the floor only about 1 to 10 times per second <a href="#ref-visconti">(Visconti et al., 2022)</a>. Due to this mismatch, lots of the step’s energy is wasted and can’t be converted into power. 
+
+As mentioned earlier, PZT, which is the most common material used is fragile and can crack under thousands of footsteps <a href="#ref-visconti">(Visconti et al., 2022)</a>. Another reason is that the tiles are very expensive to manufacture and install which is why one study found that an early Pavegen tile would take about 444 years to conserve enough electricity to pay back what it cost <a href="#ref-visconti">(Seow et al., cited in Visconti et al., 2022)</a>.
+
+There are still other technologies that exist, as shown in Table 1. One example is electromagnetic tiles that make more power and cost less with its only drawback is having moving parts that can wear out <a href="#ref-visconti">(Visconti et al., 2022)</a>. Another type of tile called triboelectric have floors that make high voltage but it makes tiny current and damp air reduces their output <a href="#ref-visconti">(Visconti et al., 2022)</a>. These maybe the reason why companies like Pavegen stepped away from piezoelectric tiles. 
 </pre>
 </p>
 
 <h3 id="Conclusion">Conclusion</h3>
 <p class="ex1">
 <pre id="Conclusion_InText">
-Write your conclusion here.
+This paper asked whether piezoelectric floors can turn footsteps into useful power. Evidence suggests they can, but only in small amounts. The test tiles produced only millijoules per step and even the larger commercial numbers come from electromagnetic tiles rather than piezoelectric ones. A persons walking speed, high costs of installation and fragile materials all stop this technology to become more mainstream. However,  more research into hybrid systems, cheaper and tougher materials could definitely make them more useful <a href="#ref-owindi">(Owindi and Hemali, 2025)</a>.
 </pre>
 </p>
 
 <h3 id="References">References</h3>
 <p class="ex1">
 <pre>
+<span id="ref-owindi">Owindi, K.K.S. and Hemali, N.A. (2025) 'Piezoelectric energy harvesting from human energy waste: a review of materials, performance, and environmental potential', <i>Journal of Environmental Professionals Sri Lanka</i>, 14(1), pp. 1-12. Available at: <a href="https://doi.org/10.4038/jepsl.v14i1.7906">https://doi.org/10.4038/jepsl.v14i1.7906</a>.</span>
+
+<span id="ref-pavegen">Pavegen (no date) <i>FAQs</i>. Available at: <a href="https://www.pavegen.com/faq">https://www.pavegen.com/faq</a> (Accessed: 11 December 2026).</span>
+
 <span id="ref-visconti">Visconti, P., Bagordo, L., Velázquez, R., Cafagna, D. and De Fazio, R. (2022) 'Available technologies and commercial devices to harvest energy by human trampling in smart flooring systems: a review', <i>Energies</i>, 15(2), article 432. Available at: <a href="https://doi.org/10.3390/en15020432">https://doi.org/10.3390/en15020432</a> (Accessed: 6 November 2026).</span>
+
+<span id="ref-wam">WAM (2026) 'Pavegen showcases energy-generating flooring at World Future Energy Summit', <i>Emirates News Agency</i>, 14 January. Available at: <a href="https://www.wam.ae/en/article/by82rmx-pavegen-showcases-energy-generating-flooring-world">https://www.wam.ae/en/article/by82rmx-pavegen-showcases-energy-generating-flooring-world</a> (Accessed: 11 December 2026).</span>
 
 <span id="ref-webjapan">Web Japan (2010) 'The power beneath your feet', <i>Trends in Japan</i>. Available at: <a href="https://web-japan.org/trends/09_sci-tech/sci100107.html">https://web-japan.org/trends/09_sci-tech/sci100107.html</a> (Accessed: 6 November 2026).</span>
 </pre>
