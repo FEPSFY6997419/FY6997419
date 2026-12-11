@@ -105,7 +105,16 @@
     <td><a href="#Introduction">Introduction</a></td>
   </tr>
   <tr>
-    <td><a href="#Analysis and discussion">Analysis and discussion</a></td>
+    <td><a href="#how-it-works">How does a piezoelectric floor work?</a></td>
+  </tr>
+  <tr>
+    <td><a href="#how-much-power">How much power can one step make?</a></td>
+  </tr>
+  <tr>
+    <td><a href="#limits">What holds it back?</a></td>
+  </tr>
+  <tr>
+    <td><a href="#Conclusion">Conclusion</a></td>
   </tr>
   <tr>
     <td><a href="#References">References</a></td>
@@ -129,11 +138,17 @@ Have you seen posts claiming the people in Tokyo’s Shibuya Station, are turnin
 </pre>
 </p>
 
-<h3 id="Analysis and discussion">Analysis and discussion</h3>
+<h3 id="how-it-works">How does a piezoelectric floor work?</h3>
 <p class="ex1">
-<pre id="Analysis_InText">
-  Analysis and discussion paragraph.
+<pre id="Works_InText">
+Write this section here.
+</pre>
+</p>
 
+<h3 id="how-much-power">How much power can one step make?</h3>
+<p class="ex1">
+<pre id="Power_InText">
+Write this section here.
 </pre>
 </p>
 
@@ -174,6 +189,20 @@ Formatting some equations using MathML
 </math>
 
 <div id="chart_div" style="width: 600px; height: 400px;"></div>
+
+<h3 id="limits">What holds it back?</h3>
+<p class="ex1">
+<pre id="Limits_InText">
+Write this section here.
+</pre>
+</p>
+
+<h3 id="Conclusion">Conclusion</h3>
+<p class="ex1">
+<pre id="Conclusion_InText">
+Write your conclusion here.
+</pre>
+</p>
 
 <h3 id="References">References</h3>
 <p class="ex1">
@@ -256,9 +285,12 @@ Formatting some equations using MathML
   function displayTotalWordCount() {
     // Calculate word count for each section and accumulate the total
     const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
+    const WorksCount = displayWordCount("Works_InText");
+    const PowerCount = displayWordCount("Power_InText");
+    const LimitsCount = displayWordCount("Limits_InText");
+    const ConclusionCount = displayWordCount("Conclusion_InText");
     // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
+    const totalWordCount = IntroductionCount + WorksCount + PowerCount + LimitsCount + ConclusionCount;
     // Display the total word count
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
